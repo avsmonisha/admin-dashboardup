@@ -36,19 +36,19 @@ const menuItems = [
 
 export function Sidebar({ className }) {
   const location = useLocation();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed] = useState(false);
 
   return (
     <aside
       className={cn(
-        "relative flex h-screen flex-col border-r",
-        collapsed ? "w-16" : "w-64",
-        "bg-sidebar border-sidebar-border", // theme-aware colors
+        "min-h-screen flex flex-col w-[293px]",
+        "bg-white dark:bg-[#0F172A]",
+        "shadow-[0px_4px_4px_0px_rgba(0,0,0,0.5)]",
         className
       )}
     >
-      {/* Logo Section */}
-      <div className="h-16 flex items-center px-6 border-b border-sidebar-border">
+      {/* LOGO */}
+      <div className="h-16 flex items-center px-6">
         <div className="flex items-center gap-3">
           <div
             className="w-8 h-8 rounded-lg flex items-center justify-center"
@@ -59,34 +59,40 @@ export function Sidebar({ className }) {
           >
             <span className="text-white font-bold text-lg">N</span>
           </div>
+
           {!collapsed && (
-            <span className="font-semibold text-sidebar-foreground tracking-wide">
+            <span className="font-semibold tracking-wide text-[#0F172A] dark:text-white">
               NEXUS
             </span>
           )}
         </div>
       </div>
 
-      {/* Navigation Menu */}
-      <nav className="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+      {/* MENU */}
+      <nav className="flex-1 px-5 py-6 space-y-1">
         {menuItems.map((item) => {
           const Icon = item.icon;
           const isActive = location.pathname === item.path;
 
           return (
             <NavLink
-              to={item.path}
               key={item.label}
+              to={item.path}
               className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-lg",
-                "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                isActive
-                  ? "bg-sidebar-primary text-sidebar-primary-foreground"
-                  : "text-sidebar-foreground"
-              )}
+  "flex items-center gap-3 px-4 py-3 rounded-lg",
+  "text-[#475569] dark:text-[#CBD5E1]",
+  "hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]",
+  isActive &&
+    "bg-[#F1F5F9] text-[#0F172A] dark:bg-[#1E293B] dark:text-white"
+)}
+
             >
-              <Icon className="w-5 h-5 flex-shrink-0" />
-              {!collapsed && <span className="text-sm font-medium">{item.label}</span>}
+              <Icon className="w-5 h-5" />
+              {!collapsed && (
+                <span className="text-sm font-medium">
+                  {item.label}
+                </span>
+              )}
             </NavLink>
           );
         })}

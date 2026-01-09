@@ -1,5 +1,5 @@
 import { Bell, Search } from "lucide-react";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ThemeToggle } from "@/components/dashboard/Header/ToggleSwitch";
 import { Input } from "@/components/ui/input";
 import { Avatar } from "@/components/ui/avatar";
 
@@ -26,12 +26,12 @@ export function Topbar() {
           type="search"
           placeholder="Search projects, tasks, documents..."
           className="
-            w-full h-full
+            w-full h-full  
             pl-[42px] pr-4
             rounded-[5px]
             bg-secondary
             border border-input
-            text-[12px] font-light text-muted-foreground
+            text-[13px] font-light text-muted-foreground
             placeholder:text-muted-foreground
             focus:border-primary focus:ring-0
             font-poppins

@@ -1,15 +1,18 @@
 import { Clock } from "lucide-react"; 
-import { Sidebar } from "@/components/Sidebar";
-import { Topbar } from "@/components/Topbar";
-import { StatCard } from "@/components/StatCard";
+import { Sidebar } from "@/components/dashboard/SideBar/SidebarPanel";
+import { Topbar } from "@/components/dashboard/Header/Header";
+import { StatCard } from "@/components/dashboard/Main/SubMain/Left/StatsCard";
 import {
   ProjectStatusChart,
   TeamProductivityChart,
 } from "@/components/ChartCard";
 import { Button } from "@/components/ui/button";
 import { statsData } from "@/data/dashboardData";
+import { useTheme } from "@/components/ThemeProvider";
 
 export default function Dashboard() {
+  const { theme } = useTheme(); // get current theme
+
   return (
     <div className="flex min-h-screen w-full bg-background">
       {/* Sidebar */}
@@ -21,60 +24,81 @@ export default function Dashboard() {
 
         <main className="flex-1 overflow-auto px-6 pt-6">
           {/* Header Section */}
-          <div className="flex items-start justify-between">
-            <div>
-              {/* Dashboard Overview */}
-              <h1
-                className="
-                  font-poppins
-                  text-[28px]
-                  font-bold
-                  leading-[100%]
-                  text-foreground
-                  mb-[18px]
-                "
-              >
-                Dashboard Overview
-              </h1>
+         <div className="mb-6 pl-8">
 
-              {/* Subtitle */}
+            {/* Title */}
+            <h1
+              className="
+                font-poppins
+                text-[28px]
+                font-bold
+                leading-[28px]
+                text-foreground
+                mb-[14px]
+              "
+            >
+              Dashboard Overview
+            </h1>
+
+            {/* Subtitle + Last Updated (SAME ROW) */}
+            <div className="flex items-center justify-between">
               <p
                 className="
                   font-poppins
                   text-[18.5px]
                   font-semibold
-                  leading-[100%]
+                  leading-[18.5px]
                   text-[#94A3B8]
                 "
               >
                 Welcome back, here’s what’s happening today.
               </p>
-            </div>
 
-            {/* Last Updated */}
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <span>Last updated: Just now</span>
-              <Button variant="ghost" size="icon" className="h-8 w-8">
-                <Clock className="h-4 w-4" /> 
-              </Button>
+              {/* Last Updated Box */}
+             <div
+              className="
+              flex items-center gap-2
+              w-[238px] h-[42px]
+              px-[14px]
+              rounded-[7px]
+             bg-white dark:bg-[#1E293B]
+              mt-[4px]   
+              mr-[36px]
+              "
+             >
+
+               <span
+                className="
+                  font-poppins
+                  font-semibold
+                  text-[14px]
+                  leading-[11px]
+                text-[#64748B]
+                 "
+                >
+                  Last updated: Just now
+             </span>
+
+                  <Clock className="h-[18px] w-[18px] text-[#64748B]" />
+               </div>
             </div>
           </div>
 
-          {/* Stats Cards */}
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {statsData.map((stat) => (
-              <StatCard key={stat.title} {...stat} />
-            ))}
-          </div>
+      {/* Stats Cards */}
+<div className="mt-6 grid gap- sm:grid-cols-2 lg:grid-cols-4 pl-8">
+  {statsData.map((stat) => (
+    <StatCard key={stat.title} {...stat} />
+  ))}
+</div>
 
           {/* Charts */}
-          <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <div className="mt-8 ml-8 grid grid-cols-2 gap-6">
             <ProjectStatusChart />
             <TeamProductivityChart />
           </div>
+
         </main>
       </div>
     </div>
   );
 }
-
